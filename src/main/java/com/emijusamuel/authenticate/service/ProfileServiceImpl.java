@@ -71,7 +71,9 @@ public class ProfileServiceImpl implements ProfileService{
             // TODO: send the reset otp email
             emailService.sendResetOtpEmail(existingEntity.getEmail(), otp);
         }catch(Exception ex){
-            throw new RuntimeException("Unable to send email");
+            ex.printStackTrace();
+            System.err.println("Email sending failed: " + ex.getMessage());
+            throw new RuntimeException("Unable to send email: " + ex.getMessage(), ex);
         }
 
     }
@@ -126,7 +128,9 @@ public class ProfileServiceImpl implements ProfileService{
         try{
             emailService.sendOtpEmail(existingUser.getEmail(), otp);
         }catch(Exception e){
-            throw new RuntimeException("Unable to send email");
+            e.printStackTrace();
+            System.err.println("Email sending failed: " + e.getMessage());
+            throw new RuntimeException("Unable to send email: " + e.getMessage(), e);
         }
 
     }
